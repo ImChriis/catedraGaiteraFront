@@ -1,0 +1,20 @@
+<form [formGroup]="formCreatePlace" (ngSubmit)="onSubmit()">
+    <div class="name">
+        <label for="name">Nombre del lugar</label>
+        <input pInputText type="text" name="name" formControlName="nombre">
+    </div>
+
+    <div class="address">
+        <label for="address">Dirección</label>
+        <input pInputText type="text" name="address" formControlName="direccion">
+    </div>
+
+    <div class="chairs">
+        <label for="chairs">Cantidad de sillas</label>
+        <input pInputText type="number" name="chairs" formControlName="sillas">
+    </div>
+
+    <div class="button">
+        <button pButton type="submit" label="Crear" class="p-button-success"></button>
+    </div>
+</form>

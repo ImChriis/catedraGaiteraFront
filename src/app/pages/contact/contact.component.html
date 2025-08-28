@@ -1,0 +1,65 @@
+<div class="container">
+    <div class="message">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <h1>Contáctanos</h1>
+
+            <div class="input-group">
+                <label for="name">Nombre:</label>
+                <input pInputText class="input" formControlName="name" type="text" id="name" name="name" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Correo electrónico:</label>
+                <input pInputText class="input" formControlName="email" type="email" id="email" name="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="subject">Mensaje:</label>
+                <textarea pInputTextarea class="area" formControlName="message" id="subject" name="subject" rows="5" required></textarea>
+            </div>
+
+            <div class="input-group">
+                <button pButton  type="submit" label="Enviar" class="p-button-raised p-button-rounded"></button>
+            </div>
+        </form>
+    </div>
+
+    <div class="information">
+        <div class="phone">
+            <h1>Teléfonos de contacto:</h1>
+            <p>{{ phone1 }}</p>
+            <p>{{ phone2 }}</p>
+        </div>
+
+        <div class="address">
+            <h1>Dirección:</h1>
+            <p>{{ address }}</p>
+        </div>
+
+        <div class="email">
+            <h1>Correo electrónico:</h1>
+            <p>{{ email }}</p>
+        </div>
+
+        <div class="socialMedia">
+            <h1>Redes sociales</h1>
+        <div class="icons">
+            <a *ngIf="whatsapp" [href]="whatsapp" target="_blank" rel="noopener">
+                <i class="pi pi-whatsapp" style="font-size: 2.5rem"></i>
+            </a>
+
+            <a *ngIf="telegram" [href]="telegram" target="_blank" rel="noopener">
+                <i class="pi pi-telegram" style="font-size: 2.5rem"></i>
+            </a>
+
+            <a *ngIf="instagram" [href]="instagram" target="_blank" rel="noopener">
+                <i class="pi pi-instagram" style="font-size: 2.5rem"></i>
+            </a>
+
+            <a *ngIf="facebook" [href]="facebook" target="_blank" rel="noopener">
+                <i class="pi pi-facebook" style="font-size: 2.5rem"></i>
+            </a>
+        </div>
+        </div>
+    </div>
+</div>

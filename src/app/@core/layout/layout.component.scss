@@ -1,0 +1,866 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.nav{
+    display: flex;
+    width: 100%;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1a1a1a;
+    height: 7vh;
+}
+
+.left{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 50%;
+}
+
+.left .logo{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20%;
+}
+
+.left .logo img{
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+}
+
+.searchBar{
+    width: 60%;
+}
+
+.serchBar input{
+    width: 100% !important;
+}
+
+.searchInput {
+    padding-left: 40px; /* Agrega un margen interno al texto */
+}
+
+.autocomplete-list {
+  position: absolute;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #1a1a1a;
+  width: 50%;
+  z-index: 1000;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.autocomplete-list li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.autocomplete-list li:hover {
+  opacity: 0.8;
+}
+
+.right{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 20px;
+    width: 80%;
+}
+
+.right .links{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    width: 70%;
+    gap: 20px; //quitar en mi pc
+}
+
+.right .links a{
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+}
+
+.right .links a:hover{
+    color: #EEFB07;
+}
+
+.right .logIn a{
+    cursor: pointer;
+    color: #EEFB07;
+}
+
+.right .logIn a:hover{
+    opacity: 0.8;
+}
+
+/* Oculta el botón y menú móvil en escritorio */
+.menu-toggle,
+.mobile-menu {
+  display: none;
+}
+
+.pi-shopping-cart{
+    margin-right: 5px;
+
+}
+
+.content{
+      flex: 1 0 auto;
+}
+
+.footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background-color: #1a1a1a;
+    flex-shrink: 0;
+}
+
+.footer .logo img{
+    width: 200px;
+    height: 200px;
+}
+
+.footer .mid{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 50%;
+    gap: 60px;
+    flex-direction: column;
+}
+
+.footer .mid .links{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+}
+
+.footer .mid .links a{
+    text-decoration: none;
+    color: white;       
+}
+
+.footer .mid .links a:hover{
+    cursor: pointer;
+    color: #EEFB07;
+}
+
+.copyright{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.copyright hr {
+    border: none; /* Elimina el borde predeterminado */
+    height: 2px; /* Ajusta el grosor de la línea */
+    background: linear-gradient(to right, transparent, #EEFB07, transparent); /* Degradado con difuminado */
+    width: 100% !important; /* Asegura que ocupe todo el ancho */
+}
+
+.copyright a{
+    color: white !important;
+    text-decoration: none;
+}
+
+.copyright a:hover{
+    color: #EEFB07;
+}
+
+.copyrightMobile{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.copyrightMobile hr {
+    border: none; /* Elimina el borde predeterminado */
+    height: 2px; /* Ajusta el grosor de la línea */
+    background: linear-gradient(to right, transparent, #EEFB07, transparent); /* Degradado con difuminado */
+    width: 100% !important; /* Asegura que ocupe todo el ancho */
+    margin-top: 10px;
+}
+
+.copyrightMobile a{
+    color: white !important;
+    text-decoration: none;
+}
+
+.copyrightMobile a:hover{
+    color: #EEFB07;
+}
+
+.footer .icons{ 
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer .icons i{
+    color: white;
+    cursor: pointer;
+}
+
+.footer .icons i:hover{
+    color: #EEFB07;
+    cursor: pointer;
+}
+
+.pi-telegram, .pi-instagram, .pi-whatsapp, .pi-facebook{
+    font-size: 30px;
+}
+
+.copyrightMobile{
+    display: none;
+}
+
+::ng-deep{
+    .p-inputtext{
+        width: 100% !important;
+        border-radius: 10px;
+    }
+
+    
+    .pi-search{
+        position: absolute;
+        margin-left: 10px;
+        margin-top: 10px;
+        font-size: 20px !important;
+    }
+
+    .user{
+        cursor: pointer;
+    }
+
+    .user i{
+        color: #EEFB07;
+        border: 1px solid #EEFB07;
+        padding: 5px;
+        border-radius: 50px;
+        margin-right: 10px;
+    }
+
+    .user a{
+        color: #EEFB07;
+    }
+}
+
+//Responsive
+@media(max-width: 320px){
+    .nav{
+        width: 505px !important;
+    }
+
+    .left{
+        width: 30% !important; /* Ocupa todo el ancho */
+        justify-content: center; /* Centra los elementos */
+    }
+
+    .left .logo{
+        width: 10%;
+    }
+
+    .left .logo img{
+        width: 80px; /* Reduce el tamaño de la imagen del logo */
+        height: 80px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .searchBar{
+        display: none;
+    }
+
+    .right{
+        width: 70% !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .right .links{
+        width: 100%;
+        display: flex;
+        justify-content: center; /* Distribuye los enlaces uniformemente */
+        align-items: center;
+        gap: 10px;
+    }
+
+    .shop{
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .right .links a{
+        font-size: 12px;
+    }
+
+    .right .user{
+        margin-left: 10px;
+    }
+
+    .right .user a{
+        display: none;
+    }
+
+    .footer{
+        width: 505px !important;
+    }
+
+    .footer .logo img{
+        width: 100px; /* Reduce el tamaño de la imagen del logo */
+        height: 100px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .footer .mid{
+        text-align: center;
+    }
+
+    .footer .mid .links{
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .logIn{
+        width: 35% !important;
+
+    }
+
+    .logIn a{
+        font-size: 10px !important;
+    }
+
+
+    ::ng-deep{
+        .pi-user{
+            font-size: 15px !important; /* Ajusta el tamaño de los iconos */
+        }
+
+        .footer .icons i{
+            font-size: 25px !important; /* Ajusta el tamaño de los iconos */
+        }
+    }
+}
+
+@media(max-width: 375px){
+    .nav{
+        width: 505px;
+    }
+
+    .left{
+        width: 30% !important; /* Ocupa todo el ancho */
+        justify-content: center; /* Centra los elementos */
+    }
+
+    .left .logo{
+        width: 10%;
+    }
+
+    .left .logo img{
+        width: 80px; /* Reduce el tamaño de la imagen del logo */
+        height: 80px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .searchBar{
+        display: none;
+    }
+
+    .right{
+        width: 70%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .right .links{
+        width: 100%;
+        display: flex;
+        justify-content: center; /* Distribuye los enlaces uniformemente */
+        align-items: center;
+        gap: 10px;
+    }
+
+    .shop{
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .right .links a{
+        font-size: 12px;
+    }
+
+    .right .user a{
+        display: none;
+    }
+
+    .footer{
+        width: 505px;
+    }
+
+    .footer .logo img{
+        width: 100px; /* Reduce el tamaño de la imagen del logo */
+        height: 100px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .footer .mid{
+        text-align: center;
+    }
+
+    .footer .mid .links{
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    ::ng-deep{
+        .pi-user{
+            font-size: 15px !important; /* Ajusta el tamaño de los iconos */
+        }
+
+        .footer .icons i{
+            font-size: 25px !important; /* Ajusta el tamaño de los iconos */
+        }
+    }
+}
+
+@media(max-width: 425px){
+    .nav{
+        width: 100% !important;
+    }
+    
+
+    .left{
+        width: 30% !important; /* Ocupa todo el ancho */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .left .logo{
+        width: 10%;
+    }
+
+    .left .logo img{
+        width: 80px; /* Reduce el tamaño de la imagen del logo */
+        height: 80px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .searchBar{
+        display: none;
+    }
+
+    .menu{
+        display: flex;
+        align-items: center;
+        justify-content: end;
+    }
+    
+    .menu-toggle {
+        display: flex;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: white;
+    }
+
+    .mobile-menu {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* ajusta según tu nav */
+        left: 10%;
+        background: #fff;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        z-index: 1000;
+        padding: 1rem;
+        gap: 1rem;
+        min-width: 180px;
+    }
+
+    .mobile-menu a {
+        color: #333;
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .mobile-menu a:last-child {
+        border-bottom: none;
+    }
+
+
+    .footer{
+        width: 100% !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer .logo img{
+        width: 100px; /* Reduce el tamaño de la imagen del logo */
+        height: 100px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .footer .mid{
+        text-align: center;
+    }
+
+    .footer .mid .links{
+        width: 100%;
+        margin-top: 10px;
+        display: flex;
+        gap: 20px;
+
+    }
+
+    .footer .mid .links a{
+        font-size: 14px;
+        display: none;
+    }
+    
+    .copyright{
+        display: none;
+    }
+
+    .copyrightMobile{
+        display: flex;
+    }
+
+    .icons{
+        display: flex;
+        width: 60%;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .logIn{
+        width: 30% !important;
+        margin-right: 5px;
+    }
+
+    .logIn a{
+        font-size: 12px;
+    }
+
+    ::ng-deep{
+        .pi-user{
+            font-size: 15px !important; /* Ajusta el tamaño de los iconos */
+        }
+
+        .footer .icons i{
+            font-size: 25px !important; /* Ajusta el tamaño de los iconos */
+        }
+
+    }
+}
+
+@media(max-width: 768px){
+    .nav{
+        width: 100%;
+    }
+
+    .left{
+        width: 100%; /* Ocupa todo el ancho */
+        justify-content: start;
+    }
+
+    .left .logo{
+        width: 10%;
+        justify-content: start; 
+    }
+
+    .left .logo img{
+        width: 80px; /* Reduce el tamaño de la imagen del logo */
+        height: 80px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .searchBar{
+        display: none;
+    }
+
+ 
+    .right .links, .desktop-links {
+        display: none !important;
+    }
+
+    .menu{
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: end;
+    }
+    
+    .menu-toggle {
+        display: flex;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        margin-right: 1rem;
+        cursor: pointer;
+        color: white;
+    }
+
+    .mobile-menu {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* ajusta según tu nav */
+        right: 10px;
+        background: #fff;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        z-index: 1000;
+        padding: 1rem;
+        gap: 1rem;
+        min-width: 180px;
+    }
+
+    .mobile-menu a {
+        color: #333;
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .mobile-menu a:last-child {
+        border-bottom: none;
+    }
+
+    .footer{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer .logo img{
+        width: 100px; /* Reduce el tamaño de la imagen del logo */
+        height: 100px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .footer .mid{
+        text-align: center;
+    }
+
+    .footer .mid .links{
+        width: 100%;
+        margin-top: 10px;
+        display: flex;
+        gap: 20px;
+
+    }
+
+    .footer .mid .links a{
+        font-size: 14px;
+        display: none;
+    }
+    
+    .copyright{
+        display: none;
+    }
+
+    .copyrightMobile{
+        display: flex;
+    }
+
+    .icons{
+        display: flex;
+        width: 60%;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    ::ng-deep{
+        .pi-user{
+            font-size: 15px !important; /* Ajusta el tamaño de los iconos */
+        }
+
+        .footer .icons i{
+            font-size: 25px !important; /* Ajusta el tamaño de los iconos */
+        }
+    }
+}
+
+@media(max-width: 1024px){
+    .nav{
+        width: 100%;
+    }
+
+    .left{
+        width: 60%; /* Ocupa todo el ancho */
+    }
+
+    .left .logo{
+        width: 10%;
+    }
+
+    .left .logo img{
+        width: 80px; /* Reduce el tamaño de la imagen del logo */
+        height: 80px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+
+    .right{
+        width: 100% !important;
+        display: flex;
+        align-items: center;
+        justify-content: end;
+    }
+
+    .right .links{
+        width: 100%;
+        display: flex;
+        justify-content: end; /* Distribuye los enlaces uniformemente */
+        align-items: center;
+        gap: 20px;
+  
+    }
+
+    .shop{
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+    }
+
+    .right .links a{
+        font-size: 12px;
+    }
+
+    .user{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px;
+    }
+
+    .footer{
+        width: 100%;
+    }
+
+    .footer .logo img{
+        width: 100px; /* Reduce el tamaño de la imagen del logo */
+        height: 100px; /* Reduce el tamaño de la imagen del logo */
+    }
+
+    .footer .mid{
+        text-align: center;
+    }
+
+    .footer .mid .links{
+        width: 100%;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+    }
+
+    .logIn{
+        width: 10% !important;
+        margin-right: 5px;
+    }
+
+    .logIn a{
+        font-size: 12px;
+    }
+
+    ::ng-deep{
+        .pi-user{
+            font-size: 15px !important; /* Ajusta el tamaño de los iconos */
+        }
+
+        .footer .icons i{
+            font-size: 25px !important; /* Ajusta el tamaño de los iconos */
+        }
+    }
+}
+
+
+@media(max-width: 1280px){
+    .nav{
+        width: 100%;
+    }
+
+    .right{
+        width: 100%;
+    }
+
+    .right .links{
+        width: 100%;
+    }
+
+    .user{
+        width: 24%;
+    }
+
+    .logIn{
+        width: 10% !important;
+        margin-right: 5px;
+    }
+
+    .left{
+        width: 40%;
+    }
+}
+
+@media(max-width: 1920px){
+    .user{
+        margin-right: 10px;
+    }
+
+    .logIn{
+        margin-right: 10px;
+    }
+}
+
+@media(max-width: 1440px){
+    .nav{
+        width: 100%;
+    }
+
+    .right{
+        width: 100%;
+    }
+
+    .right .links{
+        width: 100%;
+    }
+
+    .right .user{
+        width: 24%;
+    }
+
+    .logIn{
+        width: 20% !important;
+        margin-right: 5px;
+    }
+
+    .left{
+        width: 40%;
+    }
+}

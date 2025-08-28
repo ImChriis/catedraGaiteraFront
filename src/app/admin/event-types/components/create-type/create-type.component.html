@@ -1,0 +1,10 @@
+<form [formGroup]="formCreateType" (ngSubmit)="onSubmit()">
+    <div class="name">
+        <label for="name">Tipo de evento</label>
+        <input pInputText type="text" name="name" formControlName="descripcion">
+    </div>
+
+    <div class="button">
+        <button pButton type="submit" label="Crear" class="p-button-success"></button>
+    </div>
+</form>

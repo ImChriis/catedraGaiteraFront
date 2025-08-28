@@ -1,0 +1,295 @@
+.banner{
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    margin-bottom: 100px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+
+.bannerInfo{
+    display: flex;
+    align-items: start;
+    justify-content: end;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.185);
+}
+
+.bannerInfo h2{
+    color: white;
+    font-size: 28px;
+    text-align: center;
+    margin-left: 100px !important;
+    margin-bottom: 0 !important;
+}
+
+.bannerInfo p{
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    margin-left: 100px !important;
+    margin-top: 0 !important;
+    margin-bottom: 20px;
+}
+
+.content{
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 20vh;
+    height: auto;
+    gap: 60px;
+}
+
+.event{
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+}
+
+.event-info{
+    width: 80%;
+    height: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    flex-direction: column;
+}
+
+.event-info h1{
+    color: black;
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 10px !important;
+    margin-top: 10px !important;
+    text-align: left;
+    max-width: 100%; /* Ajusta el ancho máximo según sea necesario */
+    word-wrap: break-word; /* Asegura que las palabras largas se ajusten */
+    overflow-wrap: break-word; /* Compatibilidad adicional para navegadores */
+}
+
+.title{
+    color: #767676;
+    margin-bottom: 0 !important;
+}
+
+.event-info p{
+    color: black;
+    font-size: 17px;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    text-align: justify !important;
+    max-width: 100%; /* Ajusta el ancho máximo según sea necesario */
+    word-wrap: break-word; /* Asegura que las palabras largas se ajusten */
+    overflow-wrap: break-word; /* Compatibilidad adicional para navegadores */
+}
+
+.info{
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    width: 150%;
+}
+
+
+.info i{
+    color: black;
+}
+
+.info span{
+    font-family: 'Comfortaa';
+    width: 100%;
+}
+
+.options{
+    width: 64%; 
+    display: flex;
+    justify-content: start;
+    gap: 50px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.place{
+    width: 30%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.date{
+    width: 30%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.options label{
+    color: black;
+}
+
+.pick{
+    width: 64%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    border-bottom: 1px solid #767676;
+}
+
+.left{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: row;
+    gap: 30px;
+    width: 50%;
+}
+
+.pick-date{
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.pick-date h1{
+    margin: 0px !important;
+    color: black;
+}
+
+.pick-info{
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.pick-info p{
+    color: black;
+    font-weight: bold;
+}
+
+.pick-btn {
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.pick-btn button{
+    width: 100%;
+    height: 5vh;
+    background-color: #EEFB07;
+    color: black;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.pick-btn button:hover{
+    background-color: #EEFB07;
+    color: black;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+::ng-deep{
+    .placeInput{
+        background-color: transparent;
+        border: 1px solid black;
+        border-radius: 10px;
+        color: black !important;
+    }
+
+    .dateInput{
+        background-color: transparent;
+        border: 1px solid black;
+        border-radius: 10px;
+        color: black !important;
+    }
+
+    body{
+        overflow-x: hidden;
+    }
+}
+
+@media(max-width: 320px){
+    .content{
+        margin-bottom: 50vh !important;
+    }
+
+    .info{
+        width: 350%;
+    }
+}
+
+@media(max-width: 375px){
+    .info{
+        width: 300%;
+    }
+}
+
+@media(max-width: 425px){
+    .banner{
+        width: 100% !important;
+    }
+
+    .content{
+        width: 100% !important;
+        margin-bottom: 50vh !important;
+    }
+
+    .event{
+        width: 100%;
+    }
+
+    .info{
+        width: 400%;
+    }
+
+    .pick-btn{
+        width: 30%;
+    }
+
+    .pick-btn .btn{
+        width: 100%;
+    }
+}
+
+@media(max-width: 768px){
+
+    .event{
+        width: 100%;
+    }
+
+    .info{
+        width: 300%;
+    }
+
+    .pick-btn{
+        width: 40%;
+    }
+}
+
+@media(max-width: 1024px){
+
+    .pick-btn{
+        width: 40%;
+    }
+}

@@ -1,0 +1,18 @@
+<div class="content">
+    <div class="event">
+            <div class="img">
+                <img class="eventImg" [src]="event.imagen ? apiImg + '/' + event.imagen : 'assets/img/default-event.jpg'" alt="Imagen del evento">
+            </div>
+
+        <div class="info">
+            <h1>{{ event.nombre }}</h1>
+            <p><strong>Fecha:</strong> {{ event.fecha | date: 'dd/MM/YYYY' }}</p>
+            <p><strong>Hora:</strong> {{ formatTime(event.hora) }}</p>
+            <p><strong>Lugar:</strong> {{ event.lugar }}</p>
+            <p><strong>Tipo:</strong> {{ event.tipo }}</p>
+            <p><strong>Estado:</strong> {{ event.estatus }}</p>
+            <p><strong>Destacado:</strong> {{ event.destacado }}</p>
+            <div class="desc" [innerHTML]="descripcion"></div>
+        </div>
+    </div>
+</div>

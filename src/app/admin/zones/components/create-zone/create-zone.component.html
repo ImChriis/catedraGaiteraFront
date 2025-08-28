@@ -1,0 +1,41 @@
+<div class="container">
+    <form [formGroup]="zoneForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+                <label for="name">Nombre</label>
+                <input pInputText type="text" id="name" name="name" formControlName="descripcion" required>
+        </div>
+
+
+        <div class="input-group2">
+            <div class="sits">
+                <label for="sits">Cantidad de asientos, restantes: {{ sits }}</label>
+                <input pInputText type="number" id="sits" name="sits" formControlName="sillas" required>
+            </div>
+<!-- 
+            <div class="extras">
+                <label for="sits">Cantidad de asientos extra (opcional)</label>
+                <input pInputText type="number" id="sits" name="sits" required>
+            </div> -->
+
+            <div class="price">
+                <label for="price">Precio</label>
+                <input pInputText type="number" id="price" name="price" formControlName="precio" required  max="99999.99">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label for="event">Evento</label>
+            <p-select [options]="event" [(ngModel)]="selectedEvent" formControlName="idEvento"  name="selectedPlace" optionLabel="nombre" optionValue="idEvento"  class="w-full md:w-56" />
+        </div>
+
+        <div class="input-group">
+                <label for="place">Lugar</label>
+                <p-select id="place" [options]="place" [(ngModel)]="selectedPlace" formControlName="idLugar" name="selectedPlace" optionLabel="nombre" optionValue="idLugar" class="w-full md:w-56" 
+                (onChange)="onPlaceChange($event)"/>
+        </div>
+
+        <div class="button">
+            <button pButton type="submit" label="Crear" class="btn"></button>
+        </div>
+    </form>
+</div>

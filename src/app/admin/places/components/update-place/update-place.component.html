@@ -1,0 +1,45 @@
+   <form [formGroup]="formUpdatePlace" (ngSubmit)="onSubmit()">
+    <div class="name">
+        <label for="name">Nombre del lugar</label>
+        <input pInputText type="text" name="name" formControlName="nombre">
+    </div>
+
+    <div class="address">
+        <label for="address">Dirección</label>
+        <input pInputText type="text" name="address" formControlName="direccion">
+    </div>
+
+    <div class="chairs">
+        <label for="chairs">Cantidad de sillas</label>
+        <input pInputText type="number" name="chairs" formControlName="sillas">
+    </div>
+
+    <div class="state">
+      <label for="status">Estado</label>
+        <p-dropdown
+        styleClass="w-full p-dropdown-focus"
+        optionLabel="status"
+        [options]="status"
+        [showClear]="true"
+        placeholder="Status"
+        optionValue="status"
+        formControlName="status"
+      >
+        <ng-template let-status pTemplate="item">
+          <div class="flex align-items-center gap-2">
+            <p-badge
+              [severity]="status.severity"
+              [value]="status.status"
+            ></p-badge>
+          </div>
+        </ng-template>
+      </p-dropdown>
+    </div>
+
+    <div class="button">
+        <button pButton type="submit" label="Actualizar" class="p-button-success"></button>
+    </div>
+</form>
+
+   
+   

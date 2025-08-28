@@ -1,0 +1,54 @@
+<div class="content">
+    <form [formGroup]="codeForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+            <label for="code">Código</label>
+            <input
+                pInputText
+                id="code"
+                type="text"
+                formControlName="codigo"
+                class="form-control">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Nueva Contraseña</label>
+            <input
+                pInputText
+                id="password"
+                type="password"
+                formControlName="contrasena"
+                class="form-control">
+                <button type="button" class="btn-Pass" (click)="showPassword()">
+                    <i class="pi pi-eye-slash"></i>
+                </button>
+                <small *ngIf="isValidField('contrasena')">{{ getErrorMessage('contrasena') }}</small>
+        </div>
+
+        <div class="input-group">
+            <label for="confirmPassword">Confirmar Contraseña</label>
+            <input
+                pInputText
+                id="confirmPassword"
+                type="password"
+                formControlName="confirmarContrasena"
+                class="form-control">
+                <button type="button" class="btn-Pass" (click)="showPassword2()">
+                    <i class="pi pi-eye-slash"></i>
+                </button>
+                <small *ngIf="codeForm.hasError('passwordsMismatch') && codeForm.touched">
+                    Las contraseñas no coinciden.
+                </small>
+        </div>
+
+        <div class="form-group">
+            <button
+                pButton
+                class="btn"
+                icon=""
+                iconPos="right"
+                (click)="onSubmit()">
+                Actualizar
+            </button>
+        </div>
+    </form>
+</div>

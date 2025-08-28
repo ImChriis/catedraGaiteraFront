@@ -1,0 +1,127 @@
+<body class="container">
+  <div  [class.blurred-background]="isModalOpen">
+      @if(
+        payments$ | async
+        ; as state) {
+
+        <div class="title">
+          <h1>Pagos</h1>
+        </div>
+
+        <p-table
+          #dt1
+          [value]="state"
+          dataKey="id"
+          [rows]="10"
+          [showCurrentPageReport]="true"
+          [rowsPerPageOptions]="[10, 25, 50]"
+          [paginator]="true"
+          currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} entradas"
+          [globalFilterFields]="['usuario_nombre', 'usuario_apellido', 'usuario_identificacion', 'evento_nombre', 'evento_lugar']"
+          styleClass="ml-3 mr-3"
+          >
+          <ng-template pTemplate="caption">
+            <div class="flex-row">
+              <div class="p-toolbar-group-end">
+                <span class="p-input-icon-left ml-auto">
+                  <i class=""></i>
+                <input
+                #searchInput
+                pInputText
+                type="text"
+                placeholder="Buscar"
+                (input)="dt1.filterGlobal(searchInput.value, 'contains')"
+              /></span>
+                </div>
+                <button
+                  pButton
+                  pRipple
+                  class="btn"
+                  label="Generar reporte"
+                  (click)="openReportsModal()"
+                ></button>
+              </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+              <tr>
+                <th style="min-width: 8rem" class="border">
+                  <div class="flex thstyles">Fecha</div>
+                </th>
+                <th style="min-width: 6rem">
+                  <div class="flex thstyles">Hora</div>
+                </th>
+                <th style="min-width: 1rem">
+                  <div class="flex thstyles">Nombre</div>
+                </th>
+                <th style="min-width: 1rem">
+                  <div class="flex thstyles">Apellido</div>
+                </th>
+                <th style="min-width: 1rem">
+                  <div class="flex thstyles">Identificación</div>
+                </th>
+                <th style="min-width: 10rem">
+                  <div class="flex thstyles">Evento</div>
+                </th>
+                <th style="min-width: 1rem">
+                  <div class="flex thstyles">lugar</div>
+                </th>
+                <th style="min-width: 8rem">
+                  <div class="flex estado">Estado</div>
+                </th>
+                <th class="text-center" style="min-width: 1rem" class="border2">
+                  <div class="flex thstyles option">Opciones</div>
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-payment class="p-table">
+              <tr class="table-content">
+                <td class="column-table-left mr-5">
+                  {{ payment.fecha | date : "dd-MM-YYYY" : "es" }}
+                </td>
+                <td>
+                  {{ formatTime(payment.hora) }}
+                </td>
+                <td>
+                  {{ payment.usuario_nombre }}
+                </td>
+                <td>
+                  {{ payment.usuario_apellido }}
+                </td>
+                <td>
+                  {{ payment.usuario_identificacion }}
+                </td>
+                <td>
+                  {{ payment.evento_nombre }}
+                </td>
+                <td>
+                  {{ payment.evento_lugar }}
+                </td>
+                <td>
+                  @if (payment.estado == paymentStatus.aprobado) {
+                    <p-badge severity="success" [value]="payment.estado"></p-badge>
+                  } @else if (payment.estado == paymentStatus.enEspera) {
+                    <p-badge severity="warn" [value]="payment.estado"></p-badge>
+                  } @else {
+                    <p-badge severity="danger" [value]="payment.estado"></p-badge>
+                  }
+                </td>
+                <td class="text-center column-table-right">
+                  <div class="option">
+                    <i class="pi pi-eye btnEdit" (click)="viewPayment(payment)" payment></i>
+                    <i class="pi pi-pencil btnEdit" (click)="showPayment(payment)" payment></i>
+                    <i class="pi pi-times btnDelete" (click)="deletePayment(payment)"></i>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="7">No elementos encontrados.</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        }
+      </div>
+    </body>
+  
+  

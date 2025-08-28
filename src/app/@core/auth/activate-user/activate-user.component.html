@@ -1,0 +1,35 @@
+<div class="content">
+    <form [formGroup]="activateUserForm" (ngSubmit)="onSubmit()">
+        <div class="title">
+            <h1>Activar usuario</h1>
+            <p>Enviaremos un codigo de verificacion a tu Correo Electrónico, no olvides marcanos como no spam!</p>
+        </div>
+
+        <div class="input-group">
+            <input
+                pInputText
+                id="code"
+                type="text"
+                placeholder="Correo Electrónico"
+                formControlName="correo"
+                class="form-control">
+        </div>
+
+        <div class="form-group">
+            <button
+                pButton
+                class="btn"
+                icon=""
+                iconPos="right"
+                type="submit">
+                Enviar
+            </button>
+        </div>
+
+        <div class="form-group">
+                <!-- <span><a class="pw" routerLink="/recover-password">Olvidé mi contraseña</a></span> -->
+                <a routerLink="/login">¿Ya tienes una cuenta?, <span (click)="goToLogin()">Inicia Sesión</span></a>
+                <a routerLink="/register">¿No tienes una cuenta?, <span (click)="goToRegister()">Registrate</span></a>
+        </div>
+    </form>
+</div>

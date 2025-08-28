@@ -1,0 +1,31 @@
+<form [formGroup]="formUpdateType" (ngSubmit)="onSubmit()">
+    <div class="name">
+        <label for="name">Tipo de evento</label>
+        <input pInputText type="text" name="name" formControlName="descripcion">
+    </div>
+
+    <div class="state">
+      <label for="status">Estado</label>
+        <p-dropdown
+        styleClass="w-full p-dropdown-focus"
+        optionLabel="status"
+        [options]="status"
+        placeholder="Estado"
+        optionValue="status"
+        formControlName="estado"
+      >
+        <ng-template let-status pTemplate="item">
+          <div class="flex align-items-center gap-2">
+            <p-badge
+              [severity]="status.severity"
+              [value]="status.status"
+            ></p-badge>
+          </div>
+        </ng-template>
+      </p-dropdown>
+    </div>
+
+    <div class="button">
+        <button pButton type="submit" label="Actualizar" class="p-button-success"></button>
+    </div>
+</form>

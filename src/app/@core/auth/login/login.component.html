@@ -1,0 +1,77 @@
+<div class="content">
+    <form class="form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-title">
+            <h1>Inicio de Sesión</h1>
+        </div>
+
+            <div class="form-inputs">
+                <div class="form-group">
+                    <input
+                        pInputText
+                        id="email"
+                        type="text"
+                        name="username"
+                        placeholder="Correo Electrónico"
+                        formControlName="correo"
+                        autocomplete="username"
+                        class="form-control"
+                    />
+
+                    <div *ngIf="loginForm.get('correo')?.touched && loginForm.get('correo')?.invalid">
+                        <small>{{ getErrorMessage('correo') }}</small>
+                    </div>
+                </div>
+                
+
+                <div class="form-group">
+                    <input
+                        pInputText
+                        id="password"
+                        type="password"
+                        name="password"
+                        placeholder="Contraseña"
+                        formControlName="clave"
+                        autocomplete="current-password"
+                        class="form-control"
+                    />
+
+                    <button type="button" class="btn-Pass" (click)="showPassword()">
+                        <i class="pi pi-eye-slash"></i>
+                    </button>
+
+                    <div *ngIf="loginForm.get('clave')?.touched && loginForm.get('clave')?.invalid">
+                        <small>{{ getErrorMessage('clave') }}</small>
+                    </div>
+                </div>
+
+             
+
+                <!-- <div class="form-group">
+                    <p class="remember-me">
+                        <input type="checkbox" />
+                        <span>Recuérdame</span>
+                    </p>
+                </div> -->
+            </div>
+
+            <div class="form-group">
+                <button
+                    pButton
+                    label="Iniciar Sesión"
+                    class="btn"
+                    icon="pi pi-sign-in"
+                    iconPos="right"
+                    [disabled]="loginForm.invalid"
+                >Iniciar Sesión</button>
+            </div>
+
+        
+            <div class="form-group">
+                <p class="forgot-password">
+                    <span><a routerLink="/recover-password">Olvidé mi contraseña</a></span>
+                    <a>¿No tienes una cuenta?, <span (click)="goToRegister()">Registrate</span></a>
+                    <span><a routerLink="/activate-user">Activar usuario</a></span>
+                </p>
+            </div>
+    </form>
+</div>

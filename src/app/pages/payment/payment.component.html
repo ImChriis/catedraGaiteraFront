@@ -1,0 +1,106 @@
+<div class="content">
+    <div class="steps">
+        <a>Inicio</a> <a>> Selección de asientos</a> <a>> Facturación</a><a  class="selected-step">> Pagar</a>
+    </div>
+
+    <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+        <div class="container">
+                <div class="left">   
+                    <div class="userInfo">
+                        <div class="select-group">
+                            <label for="bank">Banco</label>
+                            <select name="bank" id="bank" formControlName="banco">
+                                <option value="Banesco">BANESCO BANCO UNIVERSAL S.A.C.A.</option>
+                                <option value="100% Banco">100% BANCO, BANCO UNIVERSAL C.A.</option>
+                                <option value="Bancamiga">BANCAMIGA, BANCO UNIVERSAL, C.A.</option>
+                                <option value="Bancaribe">BANCARIBE C.A. BANCO UNIVERSAL</option>
+                                <option value="Banco activo">BANCO ACTIVO</option>
+                                <option value="Banco caroni">Banco CARONI C.A. BANCO UNIVERSAL</option>
+                                <option value="Banco de la  FANB">BANCO DE LA FANB</option>
+                                <option value="Banco de la gente emprendedora">BANCO DE LA GENTE EMPRENDEDORA</option>
+                                <option value="Banco de Venezuela">BANCO DE VENEZUELA</option>
+                                <option value="Banco del Tesoro">BANCO DEL TESORO</option>
+                                <option value="Banco digital de los trabajadores">BANCO DIGITAL DE LOS TRABAJADORES</option>
+                                <option value="Banco Exterior">BANCO EXTERIOR C.A BANCO UNIVERSAL</option>
+                                <option value="Banco Mercantil">BANCO MERCANTIL</option>
+                                <option value="Banco Nacional de credito">BANCO NACIONAL DE CREDITO</option>
+                                <option value="Banco plaza">BANCO PLAZA, BANCO UNIVERSAL</option>
+                                <option value="Banco provincial">BANCO PROVINCIAL</option>
+                                <option value="Banco Sofitasa">BANCO SOFITASA</option>
+                                <option value="Bancrecer">BANCRECER, S.A. BANCO MICROFINANCIERO</option>
+                                <option value="Banplus">BANPLUS BANCO UNIVERSAL, C.A.</option>
+                                <option value="BFC banco fondo comun">BFC BANCO FONDO COMÚN</option>
+                                <option value="Del sur banco universal">DEL SUR BANCO UNIVERSAL</option>
+                                <option value="R4">R4, BANCO MICROFINANCIERO, C.A.</option>
+                                <option value="Venezolano de credito">VENEZOLANO DE CRÉDITO</option>
+                                <!-- <option value="Bank Of America">Bank of America</option>
+                                <option value="Zelle">Zelle</option> -->
+                            </select>
+                        </div>
+
+                        <div class="email">
+                            <label for="referencia">Número de referencia</label>
+                            <input pInputText type="number" id="referencia" formControlName="referencia">
+                        </div>
+
+                        <div class="email">
+                            <label for="referencia">Fecha de pago</label>
+                            <input pInputText type="Date" class="date" id="referencia" formControlName="fechaTransferencia">
+                        </div>
+
+                        <div class="email">
+                            <label for="referencia">Total pagado</label>
+                            <input pInputText type="number" class="date" id="referencia" formControlName="total">
+                        </div>
+
+                                            
+                        <div class="footer">
+                            <div class="footer-title">
+                                <h1>Total a pagar</h1>
+                            </div>
+
+                            <div class="footer-price">
+                                <div class="line"></div>
+                                <h1>{{ total }} Bs</h1>
+                            </div>
+                        </div>
+                    
+                        <!-- Mostrar advertencia si los valores no coinciden -->
+                    <div *ngIf="paymentForm.get('total')?.value !== total" class="warning">
+                        <p style="color: red;">El total pagado no coincide con el total a pagar.</p>
+                    </div>
+                    </div>
+                </div>
+            
+                <div class="right">
+                    <div class="table-title">
+                        <h1>Datos Bancarios</h1>
+                    </div>
+
+                    <div class="bankInfo">
+                        <h1>Banesco</h1>
+                        <h1>Cuenta Corriente 0134 0086 500 863168037</h1>
+                        <h1>Eduardo Torres 15887314</h1>
+                        <h1>Pago Móvil 04141644980</h1>
+                    </div>
+
+                    <div class="imageTitle">
+                        <h1>Comprobante de pago</h1>
+                        <!-- <p>Adjunta una captura de pantalla en formato JPG, PNG o un archivo PDF</p> -->
+                         <p>Adjunta una captura de pantalla del comprobante de pago</p>
+                    </div>
+
+                    <div class="upload">
+                        <input #fileInput type="file" (change)="onFileSelect($event)" accept=".jpg,.jpeg,.png,.gif" hidden />
+                        <button type="button" class="custom-file-btn" (click)="fileInput.click()">Seleccionar archivo</button>
+                    </div>
+                </div>
+        
+        </div>
+
+        <div class="buttons">
+            <button pButton class="cancel" type="button" (click)="goBack()">Cancelar</button>
+            <button pButton class="continue"  [disabled]="paymentForm.invalid || paymentForm.get('total')?.value !== total">Continuar</button>
+        </div>
+    </form>
+</div>

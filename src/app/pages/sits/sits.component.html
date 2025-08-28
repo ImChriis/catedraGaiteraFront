@@ -1,0 +1,81 @@
+<div class="content">
+    <div class="steps">
+        <a>Inicio</a> <a class="selected-step">> Selección de asientos</a> <a>> Facturación</a><a>> Pagar</a>
+    </div>
+
+    <div class="container">
+        <div class="left">
+            <div class="header">
+                <!-- <p>{{ lugar }}</p> -->
+                <h1>{{ nombre }}</h1>
+            </div>
+
+            <div class="info">
+                <div class="place">
+                    <i class="pi pi-map-marker"><span> {{ lugar }}</span></i>
+                </div>
+
+                <div class="date">
+                    <i class="pi pi-calendar"><span> {{ dayOfWeek }} {{dia }} {{ mes }} {{ year }} | {{ formattedTime }}</span></i>
+                </div>
+            </div>
+
+            
+            <div class="title">
+                <h1>Escoge donde quieres sentarte</h1>
+            </div>
+
+            <div class="pick">
+                <div class="input-group">
+                    <label for="mesa">Zona</label>
+                    <p-select [options]="zones" [(ngModel)]="selectedZone"  optionLabel="descripcion" placeholder="Seleccionar zona" class="w-full md:w-56" />
+                </div>
+
+                <div class="input-group">
+                    <label for="mesa">Cantidad de asientos</label>
+                    <input pInputText [(ngModel)]="sitsAmount" min="5" class="cantidad" type="number">
+                </div>
+
+                
+                    <button pButton type="button" label="Agregar" (click)="agregarSeleccion()" class="btn"></button>
+                 
+                    <div class="summary" *ngIf="selected.length > 0">
+                        <h3>Selección actual:</h3>
+                        <ul>
+                          <li *ngFor="let item of selected; let i = index" class="item">
+                            Zona: {{ item.zona }} <i class="pi pi-times btnDelete" title="Eliminar" (click)="clearSelection(i)"></i><br>
+                            Cantidad: {{ item.cantidad }} <br>
+                            Precio: {{ item.precio }} Bs <br>
+                            Total: {{ item.total }} Bs
+                          </li>
+                        </ul>
+
+                        <h1 class="total">Total: {{ totalGeneral }} Bs</h1>
+                        <button
+                        *ngIf="selected.length > 0"
+                          pButton
+                          type="button"
+                          label="Continuar"
+                          class="btn"
+                          (click)="goInvoice(id)">
+                        </button>
+                    </div>
+            </div>
+
+            
+        </div>
+        
+    
+        <div class="right">
+            <!-- <img src="../../../assets/img/mapa2.jpeg" alt=""> -->
+            <div class="pdf-container">
+                <iframe [src]="pdfUrl" width="100%" height="500px"></iframe>
+            </div>
+
+            <div class="zoneInfo">
+                <h1><span>🟡</span>Zona General</h1>
+                <h1><span>🔵</span>Zona vip</h1>
+            </div>
+        </div>
+    </div>
+</div>

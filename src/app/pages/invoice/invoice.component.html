@@ -1,0 +1,147 @@
+<div class="content">
+    <div class="steps">
+        <a>Inicio</a> <a>> Selección de asientos</a> <a  class="selected-step">> Facturación</a><a>> Pagar</a>
+    </div>
+
+    <form [formGroup]="userData" (ngSubmit)="onSubmit()">
+        <div class="container">
+                <div class="left">
+                    <div class="header">
+                        <!-- <p>{{ lugar }}</p> -->
+                        <h1>{{ nombre }}</h1>
+                    </div>
+
+                    <div class="info">
+                        <div class="place">
+                            <i class="pi pi-map-marker"><span> {{ lugar }}</span></i>
+                        </div>
+        
+                        <div class="date">
+                            <i class="pi pi-calendar"><span> {{ dayOfWeek }} {{dia }} {{ mes }} {{ year }} | {{ formattedTime }}</span></i>
+                        </div>
+                    </div>
+
+                    
+                    <div class="title">
+                        <h1>Información personal</h1>
+                    </div>
+
+                    <div class="userInfo">
+                        <div class="input-group">
+                            <div class="name">
+                                <label for="name">Nombre</label>
+                                <input type="text" id="name" formControlName="nombre">
+                            </div>
+
+                            <div class="last-name">
+                                <label for="name">Apellido</label>
+                                <input type="text" id="name" formControlName="apellido">
+                            </div>
+                        </div>
+                        
+                        <div class="identification">
+                            <div class="number">
+                                <label for="name">identificación</label>
+                                <input type="text" id="name" formControlName="identificacion">
+                            </div>
+                        </div>
+
+                        <div class="email">
+                            <label for="name">Email</label>
+                            <input type="text" id="name" formControlName="correo">
+                        </div>
+
+                        <div class="phone">
+                            <label for="name">Teléfono</label>
+                            <input type="text" id="name" formControlName="telefono">
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="right">
+                    <div class="table-title">
+                        <h1>Resumen de compra</h1>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descripción</th>
+                                <th>Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="calculateInvoiceSummary() as resumen">
+                            <tr *ngIf="resumen.cantidad !== 0">
+                                <td>Cantidad</td>
+                                <td>{{ resumen.cantidad }}</td>
+                            </tr>
+                            <!-- <tr *ngIf="resumen.baseImponible !== 0">
+                                <td>Base imponible</td>
+                                <td>{{ resumen.baseImponible | number:'1.2-2' }}</td>
+                            </tr>
+                            <tr *ngIf="resumen.impuestoBaseImponible !== 0">
+                                <td>Impuesto base imponible</td>
+                                <td>{{ resumen.impuestoBaseImponible | number:'1.2-2' }}</td>
+                            </tr>
+                            <tr *ngIf="resumen.productosExentos !== 0">
+                                <td>Productos exentos</td>
+                                <td>{{ resumen.productosExentos | number:'1.2-2' }}</td>
+                            </tr>
+                            <tr *ngIf="resumen.exentos !== 0">
+                                <td>Exentos</td>
+                                <td>{{ resumen.exentos | number:'1.2-2' }}</td>
+                            </tr>
+                            <tr *ngIf="resumen.descuento !== 0">
+                                <td>Descuento</td>
+                                <td>{{ resumen.descuento | number:'1.2-2' }}</td>
+                            </tr>
+                            <tr *ngIf="resumen.subtotal !== 0">
+                                <td>Subtotal</td>
+                                <td>{{ resumen.subtotal | number:'1.2-2' }}</td>
+                            </tr>
+                            <tr *ngIf="resumen.impuesto !== 0">
+                                <td>Impuesto</td>
+                                <td>{{ resumen.impuesto | number:'1.2-2' }}</td>
+                            </tr>
+                            <tr *ngIf="resumen.porcentajeIVA !== 0">
+                                <td>Porcentaje IVA</td>
+                                <td>{{ resumen.porcentajeIVA | number:'1.2-2' }}%</td>
+                            </tr>
+                            <tr *ngIf="resumen.igtf !== 0">
+                                <td>IGTF</td>
+                                <td>{{ resumen.igtf | number:'1.2-2' }}</td>
+                            </tr>
+                            <tr *ngIf="resumen.porcentajeIgtf !== 0">
+                                <td>Porcentaje IGTF</td>
+                                <td>{{ resumen.porcentajeIgtf }}%</td>
+                            </tr>
+                            <tr *ngIf="resumen.subtotalGeneral !== 0">
+                                <td>Subtotal General</td>
+                                <td>{{ resumen.subtotalGeneral | number:'1.2-2' }}</td>
+                            </tr> -->
+                            <tr>
+                                <th>Total General</th>
+                                <th>{{ resumen.totalGeneral | number:'1.2-2' }}</th>
+                            </tr>
+                            <div class="line"></div>
+                            <tr class="total">
+                                <th>Pagas</th>
+                                <td class="result" *ngIf="calculateInvoiceSummary() as resumen">{{ resumen.totalGeneral | number:'1.2-2' }}Bs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- <div class="table-footer" *ngIf="calculateInvoiceSummary() as resumen">
+                        <h1>Pagas</h1>
+                        <h1>{{ resumen.totalGeneral | number:'1.2-2' }}Bs</h1>
+                    </div> -->
+                </div>
+        
+        </div>
+
+        <div class="buttons">
+            <button pButton type="button" class="cancel" (click)="goBack(id)">Cancelar</button>
+            <button pButton class="continue">Continuar</button>
+        </div>
+    </form>
+</div>

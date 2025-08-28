@@ -1,0 +1,107 @@
+<div class="container">
+    <div class="userInfo">
+        <div class="name">
+            <label for="name">Nombre</label>
+            <input pInputText type="text" [value]="nombre" disabled>
+        </div>
+
+        <div class="identification">
+            <label for="cedula">Cédula</label>
+            <input pInputText type="text" [value]="cedula" disabled>
+        </div>
+
+        <div class="lastName">
+            <label for="apellido">Apellido</label>
+            <input pInputText type="text" [value]="apellido" disabled>
+        </div>
+
+    </div>
+
+    <div class="event">
+            <label for="name">Nombre del evento</label>
+            <input pInputText type="text" [value]="descripcion" disabled>
+    </div>
+
+
+    <div class="eventInfo">
+        <div class="date">
+            <label for="fecha">Fecha</label>
+            <input pInputText type="text" [value]="fecha" disabled>
+        </div>
+
+        <div class="time">
+            <label for="hora">Hora</label>
+            <input pInputText type="text" [value]="hora" disabled>
+        </div>
+
+        <div class="place">
+            <label for="lugar">Lugar</label>
+            <input pInputText type="text" [value]="lugar" disabled>
+        </div>
+    </div>
+
+    <div class="paymentInfo">
+        <div class="document">
+            <label for="noDocumento">No. Documento</label>
+            <input pInputText type="text" [value]="noDocumento" disabled>
+        </div>
+        
+        <div class="document">
+            <label for="noDocumento">Cantidad de entradas</label>
+            <input pInputText type="text" [value]="amount" disabled>
+        </div>
+
+        <div class="total">
+            <label for="total">Total</label>
+            <input pInputText type="text" [value]="total + ' bs'" disabled>
+        </div>
+
+        <div class="referencia">
+            <label for="referencia">Referencia</label>
+            <input pInputText type="text" [value]="referencia" disabled>
+        </div>
+    </div>
+
+         <div class="banks">
+            <label for="banco">Banco</label>
+            <input pInputText type="text" [value]="banco" disabled>
+        </div>
+
+    <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()">
+        <div class="status">
+            <label for="state">Estado</label>
+            <p-dropdown
+                name="state"
+                styleClass="w-full p-dropdown-focus"
+                optionLabel="status"
+                [options]="status"
+                placeholder="Estado"
+                optionValue="status"
+                formControlName="estado"
+            >
+                <ng-template let-status pTemplate="item">
+                <div class="flex align-items-center gap-2">
+                    <p-badge
+                    [severity]="status.severity"
+                    [value]="status.status"
+                    ></p-badge>
+                </div>
+                </ng-template>
+            </p-dropdown>
+        </div>
+
+        <div class="image">
+           <img class="payment-img" [src]="apiImg + '/' + imagen" alt="Imagen del pago" (click)="openImageModal()">
+        </div>
+        <button type="submit" pButton>Actualizar</button>
+    </form>
+
+        <!-- Modal para la imagen -->
+        <div class="image-modal" *ngIf="isModalOpen" (click)="closeImageModal()">
+            <img 
+                class="modal-img" 
+                [src]="apiImg + '/' + imagen" 
+                alt="Comprobante del pago"
+            >
+        </div>
+</div>

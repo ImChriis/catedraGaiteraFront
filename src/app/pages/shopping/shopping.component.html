@@ -1,0 +1,22 @@
+<div class="container">
+    <h1>Mis compras</h1>
+
+    <div class="eventsPanel">
+        <div class="eventsGrid">
+
+            <div *ngFor="let event of userEvents" class="event-card">
+                <div class="imagen">
+                    <img class="img" [src]="apiImg + '/' + event.imagen" />
+                </div>
+                <div class="info">
+                    <h3>{{ event.nombre }}</h3>
+                    <!-- <p>{{ event.descripcion }}</p> -->
+                </div>
+    
+                <div class="btns">
+                    <button pButton class="btn" (click)="showPayment(event.payment)">Ver Detalles</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="banner">
+  <div class="bannerInfo">
+    <div class="carousel" *ngIf="featuredEvents$ | async as events">
+      <div
+        class="carousel-item"
+        *ngFor="let event of events; let i = index"
+        [class.active]="i === currentSlideIndex"
+        [style.backgroundImage]="'url(' + apiImg + '/' + event.imagen + ')'"
+      >
+        <!-- Mostrar contenido de todos los slides -->
+        <div class="carousel-content" *ngIf="i === currentSlideIndex">
+          <h2>{{ event.nombre }}</h2>
+          <button class="btn2" (click)="navigateToEvent(event.idEvento)">Reserva tu asiento</button>
+        </div>
+      </div>
+
+      <!-- Controles del carrusel -->
+      <button *ngIf="events.length > 1" class="carousel-control prev" (click)="prevSlide()">&#10094;</button>
+      <button *ngIf="events.length > 1" class="carousel-control next" (click)="nextSlide()">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="content">
+    <div class="events">
+<!-- 
+        <p-tabView>
+            <p-tabPanel header="Conciertos"></p-tabPanel>
+            <p-tabPanel header="Conciertos"></p-tabPanel>
+            <p-tabPanel header="Conciertos"></p-tabPanel>
+        </p-tabView> -->
+
+        <!-- Eventos principales  -->
+
+            <div class="events-grid" *ngIf="events$ | async as events">
+                <div class="panel" *ngFor="let event of events" (click)="navigateToEvent(event.idEvento)">
+                    <div class="panelImg" >
+                        <img class="event-img" [src]="apiImg + '/' + event.imagen" alt="Imagen del evento">
+                    </div>
+        
+                    <div class="panelInfo">
+                        <h2>{{ event.nombre }}</h2>
+                        <i class="pi pi-calendar icon date"> Fecha: {{ event.fecha | date: 'dd/MM/YYYY' }}</i>
+                        <i class="pi pi-clock icon"> Hora: {{ formatTime(event.hora) }}</i>
+                    </div>
+                    <div class="panelBtn">
+                        <button (click)="navigateToEvent(event.idEvento)" pButton class="btn">Reserva tu asiento</button>
+                    </div>
+                </div>
+            </div>
+       
+
+            <!-- Eventos destacados -->
+
+        <div class="freaturedEvents">
+            <div class="freaturedEvents-title">
+                <h2>Eventos destacados</h2>
+            </div>
+        
+            <div class="grid" *ngIf="featuredEvents$ | async as events">
+                <div class="item" *ngFor="let event of events" (click)="navigateToEvent(event.idEvento)">
+                  <div class="itemImg">
+                    <img class="item-img" [src]="apiImg + '/' + event.imagen" alt="Imagen del evento">
+                  </div>
+            
+                  <div class="itemInfo">
+                    <h2>{{ event.nombre }}</h2>
+                    <!-- <i class="pi pi-calendar icon date"> Fecha: {{ event.fecha | date: 'dd/MM/YYYY' }}</i>
+                    <i class="pi pi-clock icon"> Hora: {{ formatTime(event.hora) }}</i> -->
+                  </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="videos">
+          <div class="videosTitle">
+            <h2>Videos destacados</h2>
+          </div>
+
+          <div class="videos-grid" *ngIf="sanitizedVideos$ | async as videos">
+              <div class="videoItem" *ngFor="let video of videos">
+                <div class="videoFrame">
+                    <iframe width="560" height="315" [src]="video.link" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <div class="videoText">
+                  <h2>{{ video.titulo }}</h2>
+                </div>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="freatures">
+        <a class="add" href="https://www.instagram.com/motofalca?igsh=MXM0aWM2eWozYzRxeg==" target="_blank" alt="Motofolca">
+            <img src="../../../assets/img/publicidad1.jpeg" alt="motofolca">
+        </a>
+    </div>
+</div>
+

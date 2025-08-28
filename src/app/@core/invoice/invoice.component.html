@@ -1,0 +1,12 @@
+<div class="container">
+    <div class="title">
+        <h2>No Documento: {{ noDocumento }}</h2>
+    </div>
+
+    <div class="info">
+        <p><strong>Nombre:</strong> {{ nombre }}</p>
+        <p><strong>Fecha:</strong> {{ fecha | date: 'dd/MM/yyyy' }}</p>
+        <p><strong>Hora:</strong> {{ formatTime(hora) }}</p>
+        <p><strong>Lugar:</strong> {{ lugar }}</p>
+    </div>
+</div>

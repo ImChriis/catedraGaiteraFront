@@ -1,0 +1,91 @@
+<div class="container">
+
+    <div class="title">
+        <h1>Configuración</h1>
+    </div>
+
+    <form [formGroup]="formUpdateConfiguration" (ngSubmit)="onSubmit()" class="form">
+        <div class="form-group">
+            <label for="descripciones">Descripción</label>
+            <input pInputText type="text" id="descripciones" formControlName="descripciones" class="form-control">
+        </div>
+        
+        <div class="form-group">
+            <label for="direccion">Dirección</label>
+            <input pInputText type="text" id="direccion" formControlName="direccion" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="telefono1">Telefono 1</label>
+            <input pInputText type="text" id="telefono1" formControlName="telefono1" class="form-control"> 
+        </div>
+
+        <div class="form-group">
+            <label for="telefono2">Telefono 2</label>
+            <input pInputText type="text" id="telefono2" formControlName="telefono2" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input pInputText type="email" id="email" formControlName="email" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="facebook">Telegram</label>
+            <input pInputText type="text" id="facebook" formControlName="telegram" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="WhatsApp">WhatsApp</label>
+            <input pInputText type="text" id="WhatsApp" formControlName="whatsapp" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="instagram">Instagram</label>
+            <input pInputText type="text" id="instagram" formControlName="instagram" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="twitter">Facebook</label>
+            <input pInputText type="text" id="twitter" formControlName="facebook" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="twitter">Youtube</label>
+            <input pInputText type="text" id="twitter" formControlName="youtube" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="twitter">Tiktok</label>
+            <input pInputText type="text" id="twitter" formControlName="tiktok" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="iva">Porcentaje IVA</label>
+            <input pInputText type="number" (input)="onlyNumberInput($event)" id="iva" formControlName="porcentajeIva" min="0" step="0.01" class="form-control">
+        </div>
+
+         <div class="form-group">
+            <label for="igtf">Porcentaje IGTF</label>
+            <input pInputText type="number" (input)="onlyNumberInput($event)" id="igtf" formControlName="porcentajeIgtf" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="tasaDolar">Impuesto Sedemat</label>
+            <input pInputText type="number" (input)="onlyNumberInput($event)" id="tasaDolar" formControlName="impuestoSedemat" class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label for="tasaDolar">Tasa Dólar</label>
+            <input pInputText type="number" (input)="onlyNumberInput($event)" id="tasaDolar" formControlName="tasa" class="form-control">
+        </div>
+        
+
+        <div class="form-group">
+            <label for="iva">Número de documento</label>
+            <input pInputText type="number" id="iva" (input)="onlyNumberInput($event)" formControlName="nroDocumento" class="form-control">
+        </div>
+
+        <button pButton type="submit" label="Actualizar Configuración" class="p-button-success"></button>
+    </form>
+</div>

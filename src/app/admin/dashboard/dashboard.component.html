@@ -1,0 +1,87 @@
+<div class="content">
+    <div class="cards">
+        <div class="item">
+            <!-- <div class="icon">
+                <i class="pi pi-user"></i>
+            </div> -->
+
+            <div class="info">
+                <label><i class="pi pi-user"></i>Usuarios Registrados</label>
+                <p>{{ totalUser }}</p>
+            </div>
+
+            
+            <div class="more">
+                <a routerLink="/admin/users">Ver más</a>
+            </div>
+        </div>
+
+        <div class="item">
+            <!-- <div class="icon">
+                <i class="pi pi-user-plus"></i>
+            </div> -->
+
+            <div class="info">
+                <label><i class="pi pi-user"></i>Usuarios nuevos de hoy</label>
+                <p>{{ usersToday }}</p>
+            </div>
+        </div>
+
+        <div class="item">
+            <!-- <div class="icon">
+                <i class="pi pi-ticket"></i>
+            </div> -->
+
+            <div class="info">
+                <label> <i class="pi pi-ticket"></i>Total de facturas</label>
+                <p>{{ totalPayments }}</p>
+            </div>
+
+            
+            <div class="more">
+                <a routerLink="/admin/payments">Ver más</a>
+            </div>
+        </div>
+
+        <div class="item">
+            <!-- <div class="icon">
+                <i class="pi pi-ticket"></i>
+            </div> -->
+
+            <div class="info">
+                <label> <i class="pi pi-ticket"></i>Total de entradas vendidas</label>
+                <p>{{ totalTickets }}</p>
+            </div>
+
+            
+            <div class="more">
+                <a routerLink="/admin/payments">Ver más</a>
+            </div>
+        </div>
+
+           <div class="item">
+            <!-- <div class="icon">
+                <i class="pi pi-credit-card"></i>
+            </div> -->
+
+            <div class="info">
+                <label><i class="pi pi-credit-card"></i>Pagos Realizados hoy</label>
+                <p>{{ paymentsToday }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts">
+        <div class="left">
+            <div class="card">
+                <p-chart  type="bar" [data]="userChartData" [options]="userChartOptions" />
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="card">
+                <p-chart name="pagos" type="bar" [data]="basicData" [options]="basicOptions" />
+            </div>
+        </div>
+    </div>
+</div>

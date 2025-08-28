@@ -1,0 +1,36 @@
+<div class="content">
+    <div class="payment">
+        <div class="img">
+            <img class="paymentImg" [src]="payment.comprobante ? apiImg + '/' + payment.comprobante : 'assets/img/default-payment.jpg'" alt="Comprobante del pago" (click)="toggleImageZoom()" 
+            [class.zoomed]="isZoomed"   (click)="openImageModal()">
+        </div>
+
+        <div class="info">
+            <h1>Detalles del Pago</h1>
+            <p><strong>ID Cabecera:</strong> {{ payment.idCabecera }}</p>
+            <p><strong>No. Documento:</strong> {{ payment.noDocumento }}</p>
+            <p><strong>Fecha:</strong> {{ payment.fecha | date: 'dd/MM/YYYY' }}</p>
+            <p><strong>Hora:</strong> {{ formatTime(payment.hora) }}</p>
+            <p><strong>Banco:</strong> {{ payment.banco }}</p>
+            <p><strong>Estado:</strong> {{ payment.estado }}</p>
+            <p><strong>Referencia:</strong> {{ payment.referencia }}</p>
+            <p><strong>Cantidad de entradas:</strong> {{ amount }}</p>
+            <p><strong>Descuento:</strong> {{ payment.descuento}}</p>
+            <p><strong>Impuesto:</strong> {{ payment.impuesto }}</p>
+            <p><strong>Subtotal General:</strong> {{ payment.subtotalGeneral}}</p>
+            <p><strong>Total Base Imponible:</strong> {{ payment.totalBaseImponible }}</p>
+            <p><strong>Total General:</strong> {{ payment.totalGeneral }}</p>
+            <!-- <p><strong>Tasa Dólar:</strong> {{ payment.tasaDolar | number:'1.4-4' }}</p> -->
+        </div>
+    </div>
+
+        <!-- Modal para la imagen -->
+    <div class="image-modal" *ngIf="isModalOpen" (click)="closeImageModal()">
+        <img 
+            class="modal-img" 
+            [src]="payment.comprobante ? apiImg + '/' + payment.comprobante : 'assets/img/default-payment.jpg'" 
+            alt="Comprobante del pago"
+        >
+    </div>
+</div>
+

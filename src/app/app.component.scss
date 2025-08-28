@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+  font-family: 'Comfortaa' !important;
+}
+
+:host{
+    font-family: 'Comfortaa';
+}
+
+::ng-deep .p-toast-message-content {
+  backdrop-filter: none !important;
+  filter: none !important;
+  background: unset !important;
+}
+
+::ng-deep .p-toast-message-success {
+  background: #4caf50 !important; // verde
+  color: #fff !important;
+}
+
+::ng-deep .p-toast-message-info {
+  background: #2196f3 !important; // azul
+  color: #fff !important;
+}
+
+::ng-deep .p-toast-message-warn {
+  background: #ff9800 !important; // naranja
+  color: #fff !important;
+}
+
+::ng-deep .p-toast-message-error {
+  background: #f44336 !important; // rojo
+  color: #fff !important;
+}
+
+::ng-deep .p-toast {
+  width: 400px;
+  max-width: 90vw;
+  z-index: 100000;
+}
+
+::ng-deep .p-toast-message-content {
+  backdrop-filter: none !important;
+  filter: none !important;
+  background: unset !important;
+  font-size: 1rem;
+  padding: 1rem 1.5rem;
+  z-index: 100000;
+}
+
+@media (max-width: 600px) {
+  ::ng-deep .p-toast {
+    width: 95vw !important;
+    left: 2.5vw !important;
+    right: 2.5vw !important;
+    min-width: unset !important;
+    max-width: 98vw !important;
+  }
+  ::ng-deep .p-toast-message-content {
+    font-size: 0.95rem !important;
+    padding: 0.75rem 1rem !important;
+  }
+}
+
+@media (max-width: 400px) {
+  ::ng-deep .p-toast-message-content {
+    font-size: 0.85rem !important;
+    padding: 0.5rem 0.5rem !important;
+  }
+}

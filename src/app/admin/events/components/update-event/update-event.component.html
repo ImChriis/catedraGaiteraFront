@@ -1,0 +1,102 @@
+<form [formGroup]="formUpdateEvent" (ngSubmit)="onSubmit()" class="create-event-form">
+    <div class="namePrice">
+        <div class="name">
+            <label for="name">Nombre</label>
+            <input pInputText type="text" id="name" formControlName="nombre">
+        </div>
+    </div>
+
+    <div class="timeDate">
+        <div class="date">
+            <label for="date">Fecha</label>
+            <input pInputText type="date" id="date" formControlName="fecha">
+        </div>
+
+        <div class="time">
+            <label for="time">Hora</label>
+            <input pInputText type="time" id="time" formControlName="hora">
+        </div>
+    </div>
+
+    <div class="placeType">
+        <div class="place">
+            <label for="place">Lugar</label>
+            <p-select [options]="place" formControlName="lugar" name="selectedPlace" optionLabel="nombre" optionValue="nombre" placeholder="Seleccionar lugar" class="w-full md:w-56" />
+        </div>
+
+        <div class="type">
+            <label for="type">Tipo</label>
+            <p-select [options]="eventTypes" formControlName="tipo" name="selectedEventType" optionLabel="descripcion" optionValue="descripcion"  placeholder="Seleccionar tipo" class="w-full md:w-56" />
+        </div>
+    </div>
+
+    <div class="status">
+        <div class="states">
+            <label for="state">Estado</label>
+            <p-dropdown
+            name="state"
+            styleClass="w-full p-dropdown-focus"
+            optionLabel="status"
+            [options]="status"
+            placeholder="Estado"
+            optionValue="status"
+            formControlName="estatus"
+          >
+            <ng-template let-status pTemplate="item">
+              <div class="flex align-items-center gap-2">
+                <p-badge
+                  [severity]="status.severity"
+                  [value]="status.status"
+                ></p-badge>
+              </div>
+            </ng-template>
+          </p-dropdown>
+        </div>
+
+        <div class="destacar">
+            <label for="destacado">Destacar</label>
+            <p-dropdown
+            styleClass="w-full p-dropdown-focus"
+            optionLabel="status"
+            [options]="statusDestacado"
+            placeholder="Destacar"
+            optionValue="status"
+            formControlName="destacado"
+          >
+            <ng-template let-destacado pTemplate="item">
+              <div class="flex align-items-center gap-2">
+                <p-badge
+                  [severity]="destacado.severity"
+                  [value]="destacado.status"
+                ></p-badge>
+              </div>
+            </ng-template>
+          </p-dropdown>
+        </div>
+    </div>
+
+    <div class="description">
+        <label for="description">Descripción</label>
+        <!-- <textarea pInputTextarea id="description" rows="5" cols="30" formControlName="descripcion"></textarea> -->
+        <p-editor [style]="{ height: '600px' }" formControlName="descripcion"/>
+    </div>
+
+    <div class="image">
+        <div class="imageTitle">
+            <p>Adjunta la foto que tendrá el evento</p>
+        </div>
+
+        <div class="upload">
+            <input #fileInput type="file" (change)="onFileSelect($event)" accept="image/*" hidden />
+            <button type="button" class="custom-file-btn" (click)="fileInput.click()">Seleccionar archivo</button>
+        </div>
+    </div>
+
+    <div class="imageDisplay">
+        <img class="event-img" [src]="apiImg + '/' + event.imagen" alt="Imagen del evento">
+    </div>
+
+    <div class="buttons">
+        <button pButton type="submit" label="Actualizar" class="p-button-success"></button>
+    </div>
+</form>
